@@ -1,0 +1,12 @@
+# Ignore local environment and OS files
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+/grafana-data/
+/prometheus-data/
+/mysql-data/
+/postgres-data/
+/redis-data/

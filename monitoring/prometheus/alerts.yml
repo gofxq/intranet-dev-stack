@@ -1,0 +1,43 @@
+groups:
+- name: generic
+  rules:
+  - alert: TargetDown
+    expr: up == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "{{$labels.job}}/{{$labels.instance}} is down"
+      description: "Prometheus target {{$labels.instance}} not reachable for 1m."
+
+  - alert: HighContainerCPU
+    expr: sum by (instance) (rate(container_cpu_usage_seconds_total{image!=""}[5m])) > 1
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High container CPU on {{$labels.instance}}"
+
+  - alert: RedisDown
+    expr: redis_up == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Redis down"
+
+  - alert: MySQLDown
+    expr: mysql_up == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "MySQL down"
+
+  - alert: PostgresDown
+    expr: pg_up == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Postgres down"
